@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Sistema Solar AR</title>
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <script src="https://cdn.rawgit.com/jeromeetienne/AR.js/master/aframe/build/aframe-ar.js"></script>
+    <style>
+      body { margin: 0; overflow: hidden; }
+      .info-box {
+        background: rgba(0,0,0,0.7);
+        color: white;
+        padding: 8px;
+        border-radius: 8px;
+        font-size: 12px;
+        max-width: 180px;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      AFRAME.registerComponent('planet-info', {
+        schema: {
+          name: {type: 'string'},
+          technical: {type: 'string'},
+          curiosity: {type: 'string'}
+        },
+        init: function () {
+          this.marker = document.querySelector('#hiro-marker');
+          this.el.addEventListener('mouseenter', () => this.showInfo(true));
+          this.el.addEventListener('mouseleave', () => this.showInfo(false));
+          this.infoPlane = null;
+        },
+        showInfo: function (show) {
+          if (show && !this.infoPlane) {
+            let info = document.createElement('a-entity');
+            info.setAttribute('text', {
+              value: this.data.name + "\n" + this.data.technical + "\nCuriosidade: " + this.data.curiosity,
+              color: 'yellow',
+              align: 'center',
+              width: 2
+            });
+            info.setAttribute('position', '0 0.8 0');
+            this.el.appendChild(info);
+            this.infoPlane = info;
+            this.el.setAttribute('scale', '1.5 1.5 1.5'); // zoom
+          } else if (!show && this.infoPlane) {
+            this.el.removeChild(this.infoPlane);
+            this.infoPlane = null;
+            this.el.setAttribute('scale', '1 1 1');
+          }
+        }
+      });
+    </script>
+
+    <a-scene embedded arjs="trackingMethod: best;">
+      <!-- Câmera -->
+      <a-marker id="hiro-marker" preset="hiro">
+
+        <!-- Sol -->
+        <a-sphere position="0 0 0" radius="0.5" color="yellow"></a-sphere>
+
+        <!-- Mercúrio -->
+        <a-sphere position="1 0 0" radius="0.1" color="gray"
+          planet-info="name: Mercúrio; technical: Raio: 2.44 mil km, Massa: 3.3e23 kg; curiosity: Menor planeta.">
+        </a-sphere>
+
+        <!-- Vênus -->
+        <a-sphere position="1.5 0 0" radius="0.15" color="orange"
+          planet-info="name: Vênus; technical: Raio: 6.05 mil km, Massa: 4.8e24 kg; curiosity: Atmosfera tóxica.">
+        </a-sphere>
+
+        <!-- Terra -->
+        <a-sphere position="2.2 0 0" radius="0.16" color="blue"
+          planet-info="name: Terra; technical: Raio: 6.37 mil km, Massa: 5.9e24 kg; curiosity: Único planeta com vida conhecida.">
+        </a-sphere>
+
+        <!-- Marte -->
+        <a-sphere position="2.8 0 0" radius="0.12" color="red"
+          planet-info="name: Marte; technical: Raio: 3.39 mil km, Massa: 6.4e23 kg; curiosity: Monte Olympus, maior vulcão.">
+        </a-sphere>
+
+        <!-- Júpiter -->
+        <a-sphere position="4 0 0" radius="0.4" color="brown"
+          planet-info="name: Júpiter; technical: Raio: 69.9 mil km, Massa: 1.9e27 kg; curiosity: Grande Mancha Vermelha.">
+        </a-sphere>
+
+        <!-- Saturno -->
+        <a-sphere position="5.5 0 0" radius="0.35" color="khaki"
+          planet-info="name: Saturno; technical: Raio: 58.2 mil km, Massa: 5.6e26 kg; curiosity: Anéis impressionantes.">
+        </a-sphere>
+
+        <!-- Urano -->
+        <a-sphere position="7 0 0" radius="0.25" color="cyan"
+          planet-info="name: Urano; technical: Raio: 25.4 mil km, Massa: 8.6e25 kg; curiosity: Inclinação de 98°.">
+        </a-sphere>
+
+        <!-- Netuno -->
+        <a-sphere position="8.5 0 0" radius="0.24" color="blue"
+          planet-info="name: Netuno; technical: Raio: 24.6 mil km, Massa: 1e26 kg; curiosity: Ventos fortíssimos.">
+        </a-sphere>
+
+      </a-marker>
+
+      <a-entity camera></a-entity>
+    </a-scene>
+  </body>
+</html>
